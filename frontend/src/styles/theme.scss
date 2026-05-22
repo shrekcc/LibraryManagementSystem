@@ -1,0 +1,174 @@
+// Element Plus 主题定制
+@forward "element-plus/theme-chalk/src/common/var.scss" with (
+  $colors: (
+    "primary": (
+      "base": #1890ff,
+      "light": #e6f7ff,
+      "lighter": #bae7ff,
+      "dark": #096dd9
+    ),
+    "success": (
+      "base": #52c41a,
+      "light": #f6ffed,
+      "lighter": #d9f7be
+    ),
+    "warning": (
+      "base": #faad14,
+      "light": #fffbe6,
+      "lighter": #fff1b8
+    ),
+    "danger": (
+      "base": #f5222d,
+      "light": #fff2f0,
+      "lighter": #ffccc7
+    ),
+    "info": (
+      "base": #1890ff,
+      "light": #e6f7ff,
+      "lighter": #bae7ff
+    )
+  )
+);
+
+// 自定义主题变量（移到外面 + 加上 !default，彻底解决报错）
+$text-color: (
+  primary: var(--text-primary),
+  regular: var(--text-secondary),
+  secondary: var(--text-disabled)
+) !default;
+
+$border-color: (
+  base: var(--border-color)
+) !default;
+
+$bg-color: (
+  base: var(--bg-color)
+) !default;
+
+$component-bg: (
+  base: var(--component-bg)
+) !default;
+
+// 自定义主题
+:root {
+  // 自定义颜色变量
+  --primary-color: #1890ff;
+  --primary-light: #e6f7ff;
+  --primary-lighter: #bae7ff;
+  --primary-dark: #096dd9;
+
+  // 文本颜色
+  --text-primary: #2c3e50;
+  --text-secondary: #606266;
+  --text-disabled: #c0c4cc;
+
+  // 背景颜色
+  --bg-color: #f5f7fa;
+  --component-bg: #ffffff;
+
+  // 边框颜色
+  --border-color: #e4e7ed;
+
+  // 阴影
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+  // 间距
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  // 边框圆角
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 12px;
+
+  // 覆盖 Element Plus 默认变量
+  --el-color-primary: var(--primary-color);
+  --el-color-primary-light-3: var(--primary-light);
+  --el-color-primary-light-5: #bae7ff;
+  --el-color-primary-light-7: #91d5ff;
+  --el-color-primary-light-8: #69c0ff;
+  --el-color-primary-light-9: #40a9ff;
+  --el-color-primary-dark-2: #096dd9;
+
+  // 字体
+  --el-font-size-base: 14px;
+  --el-font-size-primary: 16px;
+  --el-font-size-secondary: 13px;
+  --el-font-size-small: 12px;
+
+  // 间距
+  --el-padding: var(--spacing-md);
+  --el-padding-xs: var(--spacing-sm);
+  --el-padding-sm: var(--spacing-md);
+  --el-padding-lg: var(--spacing-lg);
+  --el-margin: var(--spacing-sm);
+
+  // 边框
+  --el-border-color: var(--border-color);
+  --el-border-radius-base: var(--border-radius-md);
+  --el-border-radius-small: var(--border-radius-sm);
+  --el-border-radius-round: 20px;
+
+  // 阴影
+  --el-box-shadow-light: var(--shadow-sm);
+  --el-box-shadow: var(--shadow-md);
+  --el-box-shadow-dark: var(--shadow-lg);
+
+  // 头部导航
+  --el-header-height: 60px;
+  --el-header-padding: 0 var(--spacing-lg);
+  --el-header-bg-color: var(--component-bg);
+  --el-header-text-color: var(--text-primary);
+
+  // 侧边栏
+  --el-menu-bg-color: var(--component-bg);
+  --el-menu-text-color: var(--text-secondary);
+  --el-menu-hover-bg-color: var(--primary-light);
+  --el-menu-active-color: var(--primary-color);
+  --el-menu-item-height: 50px;
+  --el-menu-sub-item-height: 40px;
+}
+
+// 暗色主题适配
+[data-theme="dark"] {
+  // 自定义颜色变量（暗色主题）
+  --primary-color: #40a9ff;
+  --primary-light: #69c0ff;
+  --primary-lighter: #91d5ff;
+  --primary-dark: #096dd9;
+
+  // 文本颜色（暗色主题）
+  --text-primary: #ffffff;
+  --text-secondary: #d9d9d9;
+  --text-disabled: #bfbfbf;
+
+  // 背景颜色（暗色主题）
+  --bg-color: #141414;
+  --component-bg: #1f1f1f;
+
+  // 边框颜色（暗色主题）
+  --border-color: #434343;
+
+  // 阴影（暗色主题）
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  // Element Plus 暗色主题变量
+  --el-color-primary: #40a9ff;
+  --el-bg-color: #1f1f1f;
+  --el-bg-color-page: #141414;
+  --el-bg-color-overlay: #262626;
+  --el-text-color-primary: #ffffff;
+  --el-text-color-regular: #d9d9d9;
+  --el-text-color-secondary: #bfbfbf;
+  --el-border-color: #434343;
+  --el-fill-color-blank: #1f1f1f;
+  --el-mask-color-rgba: rgba(0, 0, 0, 0.8);
+}

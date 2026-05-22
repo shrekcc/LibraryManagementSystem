@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>退出登录测试</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 10px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #409eff;
+      color: white;
+    }
+    .btn-danger {
+      background: #f56c6c;
+      color: white;
+    }
+    pre {
+      background: #f5f7fa;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>退出登录测试</h1>
+
+    <div class="card">
+      <h3>当前状态：</h3>
+      <p>Token: {{ hasToken }}</p>
+      <p>用户名: {{ user.username || '未登录' }}</p>
+      <p>角色: {{ user.role || '未登录' }}</p>
+    </div>
+
+    <div class="card">
+      <h3>本地存储：</h3>
+      <pre>Token: {{ localStorage.getItem('token') }}</pre>
+      <pre>User: {{ localStorage.getItem('user') }}</pre>
+    </div>
+
+    <div class="card">
+      <h3>操作：</h3>
+      <button @click="login" class="btn-primary">测试登录</button>
+      <button @click="logout" class="btn-danger">测试退出</button>
+    </div>
+
+    <div class="card">
+      <h3>日志：</h3>
+      <div style="height: 200px; overflow-y: auto; background: #000; color: #0f0; padding: 10px; font-family: monospace;">
+        {{ logOutput }}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp } = Vue
+
+    createApp({
+      data() {
+        return {
+          user: {},
+          hasToken: false,
+          logOutput: ''
+        }
+      },
+      mounted() {
+        this.checkAuth()
+        this.logs = []
+      },
+      methods: {
+        addLog(message) {
+          const timestamp = new Date().toLocaleTimeString()
+          this.logOutput += `[${timestamp}] ${message}\n`
+        },
+        checkAuth() {
+          const token = localStorage.getItem('token')
+          const userStr = localStorage.getItem('user')
+
+          this.hasToken = !!token
+          this.user = userStr ? JSON.parse(userStr) : {}
+
+          this.addLog(`检查认证状态 - Token: ${!!token}, User: ${this.user.username || 'null'}`)
+        },
+        async login() {
+          this.addLog('开始登录...')
+          try {
+            const response = await axios.post('/api/v1/user/login', null, {
+              params: {
+                username: 'admin',
+                password: 'admin123'
+              }
+            })
+
+            localStorage.setItem('token', response.data.access_token)
+            localStorage.setItem('user', JSON.stringify(response.data.user))
+
+            this.checkAuth()
+            this.addLog('登录成功')
+          } catch (error) {
+            this.addLog(`登录失败: ${error.message}`)
+          }
+        },
+        logout() {
+          this.addLog('开始退出...')
+          localStorage.removeItem('token')
+          localStorage.removeItem('user')
+          this.checkAuth()
+          this.addLog('退出完成')
+        }
+      }
+    }).mount('#app')
+  </script>
+</body>
+</html>

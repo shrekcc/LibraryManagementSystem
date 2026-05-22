@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动登录</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div style="padding: 20px;">
+            <h1>LibraryM 自动登录</h1>
+            <div v-if="loading" style="color: #1890ff;">正在自动登录...</div>
+            <div v-else-if="success" style="color: #52c41a;">
+                <p>✅ 登录成功！</p>
+                <p>正在跳转到主页面...</p>
+            </div>
+            <div v-else-if="error" style="color: #f5222d;">
+                <p>❌ 登录失败：{{ errorMessage }}</p>
+                <button @click="login" style="margin-top: 10px;">重试登录</button>
+            </div>
+            <div v-else style="color: #1890ff;">
+                <p>正在自动登录...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    loading: true,
+                    success: false,
+                    error: false,
+                    errorMessage: ''
+                }
+            },
+            mounted() {
+                this.autoLogin()
+            },
+            methods: {
+                async autoLogin() {
+                    try {
+                        // 调用登录API
+                        const response = await axios.post('/api/v1/user/login', null, {
+                            params: {
+                                username: 'admin',
+                                password: 'admin123'
+                            }
+                        })
+
+                        // 保存登录信息
+                        localStorage.setItem('token', response.data.access_token)
+                        localStorage.setItem('user', JSON.stringify(response.data.user))
+
+                        // 设置axios默认header
+                        axios.defaults.headers.common['Authorization'] = `Bearer ${response.data.access_token}`
+
+                        // 登录成功，跳转到主页
+                        this.success = true
+                        setTimeout(() => {
+                            window.location.href = '/dashboard'
+                        }, 1000)
+
+                    } catch (error) {
+                        this.loading = false
+                        this.error = true
+                        this.errorMessage = error.response?.data?.detail || error.message || '未知错误'
+                        console.error('登录失败:', error)
+                    }
+                },
+                login() {
+                    this.loading = true
+                    this.error = false
+                    this.autoLogin()
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+</html>
